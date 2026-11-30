@@ -1,0 +1,157 @@
+:root{
+    --cerulean: #0081a7ff;
+    --tropical-teal: #00afb9ff;
+    --light-yellow: #fdfcdcff;
+    --soft-apricot: #fed9b7ff;
+    --vibrant-coral: #f07167ff;
+    --ink: #0b3b42;              /* readable dark teal for text on apricot */
+}
+
+*, *::before, *::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;      /* padding no longer adds to width */
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;          /* correct height on mobile browsers */
+    padding: 1rem;               /* keeps card off the screen edge */
+    background-color: var(--vibrant-coral);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.container{
+    background-color: var(--cerulean);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-radius: 1.2rem;
+    width: 100%;
+    max-width: 26rem;            /* 416px cap — grows/shrinks below that */
+    color: var(--light-yellow);
+}
+
+.container h2{
+    font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+    text-align: center;
+}
+
+form{
+    margin: clamp(1.25rem, 5vw, 2rem) 0;
+}
+
+form select,
+form input,
+form button{
+    width: 100%;
+    border: none;
+    outline: none;
+    border-radius: .8rem;
+    font: inherit;               /* inherit system font, not browser default */
+}
+
+form input{
+    border: 2px solid var(--soft-apricot);
+    font-size: 1rem;
+    height: 2.8rem;
+    padding-left: .75rem;
+    background-color: #fff;
+    color: #111;
+}
+
+form input:focus{
+    border-color: var(--tropical-teal);
+    box-shadow: 0 0 0 3px rgb(0 175 185 / .3);
+}
+
+/* ---------- From / To row ---------- */
+.droupdown{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    margin-top: clamp(1.25rem, 5vw, 2rem);
+}
+
+.from,
+.to{
+    flex: 1 1 0;                 /* equal halves that can shrink */
+    min-width: 0;                /* allows shrink instead of overflow */
+}
+
+.droupdown i{
+    flex: 0 0 auto;
+    font-size: 1.4rem;
+    margin-top: 1.2rem;          /* aligns icon with the select, not the label */
+    color: var(--soft-apricot);
+}
+
+.select-container{
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: .8rem;
+    border: 2px solid var(--soft-apricot);
+    padding: 0 .4rem;
+    min-width: 0;                /* was width: 6.2rem — now fluid */
+}
+
+.select-container img{
+    width: 1.6rem;
+    height: auto;
+    flex: 0 0 auto;
+}
+
+.select-container select{
+    flex: 1 1 auto;
+    min-width: 0;                /* long currency codes truncate, don't overflow */
+    width: 100%;
+    font-size: 1rem;
+    padding: .35rem 0;
+    background-color: var(--cerulean);
+    color: inherit;
+    cursor: pointer;
+}
+
+/* ---------- Message + button ---------- */
+.message{
+    margin: clamp(1rem, 4vw, 1.8rem) 0;
+    font-size: .95rem;
+    text-align: center;
+    word-break: break-word;      /* long "1 USD = …" strings wrap */
+}
+
+form button{
+    height: 3.2rem;
+    background-color: var(--soft-apricot);
+    color: var(--ink);           /* was --tropical-teal → 1.9:1 contrast */
+    font-size: clamp(1rem, 3.5vw, 1.15rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .15s ease, transform .15s ease;
+}
+
+form button:hover{ filter: brightness(.96); }
+form button:active{ transform: scale(.985); }
+
+/* ---------- Narrow phones: stack From above To ---------- */
+@media (max-width: 420px){
+    .droupdown{
+        flex-direction: column;
+        align-items: stretch;
+        gap: .5rem;
+    }
+    .droupdown i{
+        align-self: center;
+        margin: .25rem 0;
+        transform: rotate(90deg);  /* ↔ becomes ↕ to match the stacked layout */
+    }
+}
+
+/* ---------- Very short screens (landscape phones) ---------- */
+@media (max-height: 520px) and (orientation: landscape){
+    body{ align-items: flex-start; }
+    .container{ max-width: 30rem; }
+}
